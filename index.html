@@ -88,6 +88,7 @@
             <a href="#projects" class="btn btn-primary">Selected Work</a>
             <a href="https://www.linkedin.com/in/eslamashrafabbas/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
             <a href="https://github.com/Es1amAshraf" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+            <button type="button" id="printCvBtn" class="btn btn-ghost">Save CV (PDF)</button>
           </div>
         </div>
 
@@ -322,18 +323,40 @@
   <script>
     (function () {
       var btn = document.getElementById('copyEmailBtn');
-      if (!btn || !navigator.clipboard) return;
-      var label = btn.querySelector('span');
-      btn.addEventListener('click', function () {
-        navigator.clipboard.writeText(btn.getAttribute('data-email')).then(function () {
-          label.textContent = 'Copied!';
-          btn.classList.add('copied');
-          setTimeout(function () {
-            label.textContent = 'Copy Email';
-            btn.classList.remove('copied');
-          }, 1800);
+      if (btn && navigator.clipboard) {
+        var label = btn.querySelector('span');
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(btn.getAttribute('data-email')).then(function () {
+            label.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              label.textContent = 'Copy Email';
+              btn.classList.remove('copied');
+            }, 1800);
+          });
         });
-      });
+      }
+
+      var printBtn = document.getElementById('printCvBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () { window.print(); });
+      }
+
+      var targets = document.querySelectorAll('.panel, .tl-item, .project-card, .metric-card, .contact-box');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        targets.forEach(function (el) {
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+      }
     })();
   </script>
 </body>
