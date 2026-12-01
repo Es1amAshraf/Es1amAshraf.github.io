@@ -296,8 +296,13 @@ h1 {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s, color 0.15s;
 }
+
+.btn-icon { gap: 8px; }
+.btn.copied { border-color: var(--emerald); color: var(--emerald); }
 
 .btn:hover { transform: translateY(-1px); }
 
@@ -381,6 +386,50 @@ h2 {
   font-size: 14px;
   color: var(--muted);
 }
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+
+.tl-item { position: relative; }
+
+.tl-dot {
+  position: absolute;
+  left: -30px;
+  top: 22px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+}
+
+.tl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.tl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tl-top h3 { font-size: 16px; font-weight: 700; color: #f8fafc; }
+.tl-top a { color: var(--cyan); text-decoration: none; }
+.tl-date { font-size: 12px; color: var(--emerald); font-weight: 600; }
+.tl-card p { font-size: 14px; color: var(--muted); }
 
 .projects-grid {
   display: grid;
