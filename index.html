@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 
   <script type="application/ld+json">
   {
@@ -63,6 +63,7 @@
         <a href="#projects">Projects</a>
         <a href="#stack">Stack</a>
         <a href="#contact">Contact</a>
+        <button type="button" id="openTermBtn" class="nav-term mono" title="Open interactive terminal (Ctrl+K)">&gt;_ Terminal</button>
         <a href="https://github.com/Es1amAshraf" target="_blank" rel="noopener" class="nav-cta">GitHub ↗</a>
       </div>
     </nav>
@@ -333,8 +334,35 @@
 
   <footer class="container footer">
     <span>© 2026 Eslam Ashraf</span>
-    <span class="mono">Alexandria, Egypt • eslam.is-a.dev</span>
+    <span class="mono">Alexandria, Egypt • <a href="./llms.txt" class="footer-link">llms.txt</a></span>
   </footer>
+
+  <!-- INTERACTIVE TERMINAL MODAL -->
+  <div id="termModal" class="term-modal" hidden role="dialog" aria-modal="true" aria-labelledby="termTitle">
+    <div class="term-backdrop" id="termBackdrop"></div>
+    <div class="term-window">
+      <div class="term-header">
+        <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span id="termTitle" class="mono term-title">eslam@portfolio:~ (interactive)</span>
+        <button type="button" id="closeTermBtn" class="term-close mono" aria-label="Close terminal">ESC</button>
+      </div>
+      <div id="termOutput" class="term-output mono">
+        <div class="term-line"><span class="t-cyan">Welcome to ~/eslam CLI.</span> Type <span class="t-green">help</span> or tap a command below.</div>
+      </div>
+      <div class="term-chips mono">
+        <button type="button" data-cmd="whoami">whoami</button>
+        <button type="button" data-cmd="experience">experience</button>
+        <button type="button" data-cmd="projects">projects</button>
+        <button type="button" data-cmd="skills">skills</button>
+        <button type="button" data-cmd="contact">contact</button>
+        <button type="button" data-cmd="clear">clear</button>
+      </div>
+      <form id="termForm" class="term-input-row mono" autocomplete="off">
+        <span class="t-green">eslam@sys:~$</span>
+        <input id="termInput" type="text" placeholder="Type a command (help, whoami, skills...)" spellcheck="false" />
+      </form>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -373,6 +401,75 @@
           io.observe(el);
         });
       }
+
+      var modal = document.getElementById('termModal');
+      var openBtn = document.getElementById('openTermBtn');
+      var closeBtn = document.getElementById('closeTermBtn');
+      var backdrop = document.getElementById('termBackdrop');
+      var form = document.getElementById('termForm');
+      var input = document.getElementById('termInput');
+      var output = document.getElementById('termOutput');
+      if (!modal || !form || !input || !output) return;
+
+      var COMMANDS = {
+        help: 'Available commands: whoami, experience, projects, skills, contact, cv, clear, exit',
+        whoami: 'Eslam Ashraf — IT Specialist, Systems & DevOps Engineer (Alexandria, EG | 5+ Years).',
+        experience: '1) Founder & Owner @ Unlock Digital (Current)\n2) IT & Systems Admin — Windows Server, AD DC & GPO (250+ Endpoints), Node.js Exam System\n3) IT Specialist — Linux, Web Hosting, Proxmox VE, TrueNAS, pfSense, MikroTik, PHP',
+        projects: '• Unlock Digital — https://unlockdigital.online (Node.js, Liquid SSR, SQLite WAL, Oracle ARM64, Cloudflare R2)\n• Autodesk Licensing Doctor — https://github.com/Es1amAshraf/autodesk-licensing-doctor (PowerShell, WPF, Pester CI)',
+        skills: 'Systems: Windows Server, AD/GPO, PowerShell, Linux, Proxmox, TrueNAS\nNetwork & Edge: pfSense, MikroTik, Nginx, Cloudflare WAF/R2, HTTP/3\nDev & Ops: Node.js, PHP, Docker, PM2, GitHub Actions, Uptime Kuma, Flutter',
+        contact: 'Email: eslamashraf.it@gmail.com\nLinkedIn: https://www.linkedin.com/in/eslamashrafabbas/\nGitHub: https://github.com/Es1amAshraf'
+      };
+
+      function openTerm() {
+        modal.hidden = false;
+        setTimeout(function () { input.focus(); }, 20);
+      }
+      function closeTerm() { modal.hidden = true; }
+
+      function appendLine(text, cls) {
+        var div = document.createElement('div');
+        div.className = 'term-line' + (cls ? ' ' + cls : '');
+        div.textContent = text;
+        output.appendChild(div);
+        output.scrollTop = output.scrollHeight;
+      }
+
+      function runCmd(raw) {
+        var cmd = String(raw || '').trim().toLowerCase();
+        if (!cmd) return;
+        appendLine('eslam@sys:~$ ' + cmd, 't-prompt');
+        if (cmd === 'clear') { output.innerHTML = ''; return; }
+        if (cmd === 'exit' || cmd === 'quit') { closeTerm(); return; }
+        if (cmd === 'cv') { closeTerm(); window.print(); return; }
+        if (COMMANDS[cmd]) {
+          appendLine(COMMANDS[cmd], 't-res');
+        } else {
+          appendLine('Command not found: ' + cmd + '. Type "help" for options.', 't-err');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openTerm);
+      if (closeBtn) closeBtn.addEventListener('click', closeTerm);
+      if (backdrop) backdrop.addEventListener('click', closeTerm);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        runCmd(input.value);
+        input.value = '';
+      });
+      document.querySelectorAll('.term-chips button').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          runCmd(chip.getAttribute('data-cmd'));
+          input.focus();
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          modal.hidden ? openTerm() : closeTerm();
+        } else if (e.key === 'Escape' && !modal.hidden) {
+          closeTerm();
+        }
+      });
     })();
   </script>
 </body>
