@@ -16,7 +16,7 @@
 
 ## Featured Projects
 - **Unlock Digital** (https://unlockdigital.online): High-availability digital software licensing platform with automated fulfillment and Cloudflare Edge security.
-- **Autodesk Licensing Doctor** (https://github.com/Es1amAshraf/autodesk-licensing-doctor): Portable open-source diagnostic, cleanup, and recovery toolkit (v1.5.5+) for Autodesk 2020+ licensing with PowerShell, WPF GUI, Pester CI, and Cloudflare Pages OTA releases.
+- **Autodesk Licensing Doctor** (https://github.com/Es1amAshraf/autodesk-licensing-doctor): Portable open-source diagnostic, cleanup, and recovery toolkit (v1.5.9+) for Autodesk 2020+ licensing and AdODIS with PowerShell, .NET 8 WPF GUI, Pester CI, and Cloudflare Pages OTA releases.
 
 ## Core Technologies
 - **Systems & Desktop**: Windows Server, Active Directory / GPO, PowerShell 5.1+, C# / .NET, WPF, WinRT APIs, Windows Internals
