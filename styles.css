@@ -547,7 +547,7 @@ h2 {
   transform: translateY(0);
 }
 
-@media (max-width: 860px) {
+@media screen and (max-width: 860px) {
   .hero-split { grid-template-columns: 1fr; gap: 32px; }
   .hero-visual { order: -1; }
   .portrait-card { max-width: 280px; }
