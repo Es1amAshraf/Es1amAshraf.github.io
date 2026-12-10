@@ -2,21 +2,21 @@
 
 > IT Specialist, Systems & DevOps Engineer, and Open-Source Developer based in Alexandria, Egypt.
 
-## Live Portfolio
-- URL: https://eslam.is-a.dev/
-- Email: eslamashraf.it@gmail.com
-- GitHub: https://github.com/Es1amAshraf
-- LinkedIn: https://www.linkedin.com/in/eslamashrafabbas/
-- X / Twitter: https://twitter.com/Es1amAshraf
+## Live Portfolio & Links
+- [Portfolio — eslam.is-a.dev](https://eslam.is-a.dev/)
+- [Email — eslamashraf.it@gmail.com](mailto:eslamashraf.it@gmail.com)
+- [GitHub — Es1amAshraf](https://github.com/Es1amAshraf)
+- [LinkedIn — Eslam Ashraf](https://www.linkedin.com/in/eslamashrafabbas/)
+- [X / Twitter — @Es1amAshraf](https://twitter.com/Es1amAshraf)
 
 ## Experience Highlights
-- **Founder & Owner — Unlock Digital** (Current): Built, deployed, and operate https://unlockdigital.online on Oracle Cloud ARM64, Node.js, Liquid SSR, SQLite WAL mode, Cloudflare Edge WAF, and encrypted Cloudflare R2 backups.
+- **Founder & Owner — [Unlock Digital](https://unlockdigital.online/)** (Current): Built, deployed, and operate [unlockdigital.online](https://unlockdigital.online/) on Oracle Cloud ARM64, Node.js, Liquid SSR, SQLite WAL mode, Cloudflare Edge WAF, and encrypted Cloudflare R2 backups.
 - **IT & Systems Administrator — On-Premises Infrastructure** (250+ Endpoints): Administered Windows Server with Active Directory Domain Controller and Group Policy (GPO) across 250+ workstations, and built an internal Node.js examination platform.
 - **IT Specialist — Self-Employed**: Hands-on administration of Linux, web hosting, and home lab servers, virtualization (Proxmox VE), storage (TrueNAS), firewalls (pfSense & MikroTik), PHP web projects, and Windows OS support.
 
 ## Featured Projects
-- **Unlock Digital** (https://unlockdigital.online): High-availability digital software licensing platform with automated fulfillment and Cloudflare Edge security.
-- **Autodesk Licensing Doctor** (https://github.com/Es1amAshraf/autodesk-licensing-doctor): Portable open-source diagnostic, cleanup, and recovery toolkit (v1.5.9+) for Autodesk 2020+ licensing and AdODIS with PowerShell, .NET 8 WPF GUI, Pester CI, and Cloudflare Pages OTA releases.
+- **[Unlock Digital](https://unlockdigital.online/)**: High-availability digital software licensing platform with automated fulfillment and Cloudflare Edge security.
+- **[Autodesk Licensing Doctor](https://github.com/Es1amAshraf/autodesk-licensing-doctor)**: Portable open-source diagnostic, cleanup, and recovery toolkit (v1.5.9+) for Autodesk 2020+ licensing and AdODIS with PowerShell, .NET 8 WPF GUI, Pester CI, and Cloudflare Pages OTA releases.
 
 ## Core Technologies
 - **Systems & Desktop**: Windows Server, Active Directory / GPO, PowerShell 5.1+, C# / .NET, WPF, WinRT APIs, Windows Internals

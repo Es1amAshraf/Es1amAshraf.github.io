@@ -552,7 +552,7 @@ h2 {
   color: var(--muted);
 }
 
-.footer-link { color: var(--cyan); text-decoration: none; }
+.footer-link { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 
 .term-modal[hidden] { display: none; }
 .term-modal {
@@ -687,7 +687,7 @@ h2 {
   body { background: #ffffff !important; color: #0f172a !important; font-size: 11.5px !important; line-height: 1.42 !important; }
   .bg-grid, .bg-glow, .nav-wrap, .portrait-glow, .portrait-bar, .portrait-footer, .hero-actions, #copyEmailBtn, .term-modal { display: none !important; }
   .container { max-width: 100% !important; padding: 0 !important; }
-  .footer-link { color: var(--cyan); text-decoration: none; }
+  .footer-link { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 
 .term-modal[hidden] { display: none; }
 .term-modal {
